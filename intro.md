@@ -11,6 +11,8 @@ date_footer: "YYYY-MM-DD"
 header_title: "LLM AI from the least mathematics"
 ---
 
+DOI of this text: [doi:10.5281/zenodo.24962111](https://doi.org/10.5281/zenodo.24962111)
+
 This is a standalone beginner text. It asks how little mathematics is needed to build a modern Large Language Model (LLM) from scratch, from raw bytes on disk to a quantized assistant running on a laptop, and it follows the answer in one unbroken line. It requires undergraduate linear algebra, probability and multivariable calculus, and no prior exposure to machine learning. Every formula is written out and explained.
 
 **Nothing in this text is a new result.** Every theorem, algorithm and empirical scaling law below is known, and each one is credited to its authors where it appears. Where numerical checks are reported, they were run with the accompanying pure-Python script (`code/verify_identities.py`), which uses only the Python standard library and requires no graphics hardware. Throughout, we separate **exact mathematics** (identities and theorems that hold unconditionally) from **empirical engineering choices** (architectural selections and fitted exponents justified by experiment rather than proof).

@@ -7,8 +7,9 @@ authors:
     given-names: Michaël
     orcid: "https://orcid.org/0009-0003-0017-7658"
     affiliation: "Independent researcher"
-version: "1.0.0"
-date-released: "2026-12-07"
+version: "1.0.1"
+date-released: "2026-12-08"
+doi: "10.5281/zenodo.24962111"
 repository-code: "https://github.com/mik-tf/llm-from-the-least-mathematics"
 license: CC-BY-4.0
 keywords:
