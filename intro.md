@@ -61,7 +61,7 @@ Hence $D_{\mathrm{KL}}(q \,\|\, p_\theta) \ge 0$, with equality if and only if $
 
 **Perplexity** translates per-token cross-entropy back into intuitive units. If $H_{\text{tok}}(q, p_\theta)$ is the average negative log-likelihood per token (in nats), the perplexity is
 
-$$\operatorname{PPL}(q, p_\theta) = \exp\!\big(H_{\text{tok}}(q, p_\theta)\big).$$
+$$\mathrm{PPL}(q, p_\theta) = \exp\!\big(H_{\text{tok}}(q, p_\theta)\big).$$
 
 A perplexity of $12$ means the model is, on average, as uncertain about the next token as if it were choosing uniformly among $12$ equally likely candidates. A perplexity of $1$ means deterministic certainty; a perplexity of $V$ means uniform guessing across the whole vocabulary.
 
@@ -108,7 +108,7 @@ $$\theta_j = b^{-2j/d},$$
 
 with base $b = 10{,}000$ (or larger bases such as $500{,}000$ for long contexts). At sequence position $m \in \{0, 1, 2, \dots\}$, rotate plane $j$ by angle $m \theta_j$ via the $2 \times 2$ orthogonal matrix
 
-$$R(\alpha) = \begin{pmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha \end{pmatrix}, \qquad R_m = \operatorname{diag}\!\big(R(m\theta_0), R(m\theta_1), \dots, R(m\theta_{d/2-1})\big).$$
+$$R(\alpha) = \begin{pmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha \end{pmatrix}, \qquad R_m = \mathrm{diag}\!\big(R(m\theta_0), R(m\theta_1), \dots, R(m\theta_{d/2-1})\big).$$
 
 Two elementary identities of planar rotations now do all the work: $R(\alpha)^\top = R(-\alpha)$ (orthogonality) and $R(\alpha) R(\beta) = R(\alpha + \beta)$ (angle addition). Applying $R_m$ to a query vector $q$ at position $m$ and $R_n$ to a key vector $k$ at position $n$ gives an **exact algebraic identity**:
 
@@ -126,21 +126,21 @@ A modern decoder-only LLM stacks $N_{\text{layer}}$ identical transformer blocks
 
 **Scaled dot-product attention.** From the input sequence $X$, three learned linear projections form queries $Q = X W_Q$, keys $K = X W_K$, and values $V = X W_V$, each in $\mathbb{R}^{L \times d_k}$. Attention computes weighted averages of the values:
 
-$$\operatorname{Attn}(Q, K, V) = \operatorname{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}} + M\right) V,$$
+$$\mathrm{Attn}(Q, K, V) = \mathrm{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}} + M\right) V,$$
 
 where softmax is applied row by row. The **causal mask** $M \in \mathbb{R}^{L \times L}$ has $M_{ij} = 0$ for $j \le i$ and $M_{ij} = -\infty$ for $j > i$. Because $\exp(-\infty) = 0$, position $i$ can attend only to positions $1, \dots, i$, strictly enforcing the autoregressive chain rule of Section 1 during parallel training.
 
 **Exact derivation of the $1/\sqrt{d_k}$ scaling.** Suppose the entries of $q, k \in \mathbb{R}^{d_k}$ are independent random variables with mean $0$ and variance $1$. Then $\mathbb{E}[q^\top k] = \sum_{r=1}^{d_k} \mathbb{E}[q_r]\mathbb{E}[k_r] = 0$, and because cross terms vanish by independence,
 
-$$\operatorname{Var}(q^\top k) = \sum_{r=1}^{d_k} \operatorname{Var}(q_r k_r) = \sum_{r=1}^{d_k} \mathbb{E}[q_r^2]\,\mathbb{E}[k_r^2] = d_k.$$
+$$\mathrm{Var}(q^\top k) = \sum_{r=1}^{d_k} \mathrm{Var}(q_r k_r) = \sum_{r=1}^{d_k} \mathbb{E}[q_r^2]\,\mathbb{E}[k_r^2] = d_k.$$
 
-The typical magnitude of an unscaled dot product therefore grows as $\sqrt{d_k}$. Now look at the Jacobian of softmax $s = \operatorname{softmax}(z)$:
+The typical magnitude of an unscaled dot product therefore grows as $\sqrt{d_k}$. Now look at the Jacobian of softmax $s = \mathrm{softmax}(z)$:
 
 $$\frac{\partial s_i}{\partial z_j} = s_i(\delta_{ij} - s_j).$$
 
 When logits have standard deviation $\sqrt{d_k} \gg 1$, one entry dominates the exponential, pushing $s$ into a corner of the simplex ($s_{\max} \to 1$, all other $s_i \to 0$). Every entry $s_i(\delta_{ij} - s_j)$ then collapses toward zero, killing gradients during training. Dividing by $\sqrt{d_k}$ restores exact unit variance:
 
-$$\operatorname{Var}\!\left(\frac{q^\top k}{\sqrt{d_k}}\right) = \frac{d_k}{d_k} = 1,$$
+$$\mathrm{Var}\!\left(\frac{q^\top k}{\sqrt{d_k}}\right) = \frac{d_k}{d_k} = 1,$$
 
 independent of the head dimension $d_k$.
 
@@ -154,10 +154,10 @@ Figure 2 confirms this calculation numerically. In panel (a), unscaled dot produ
 
 1. **Residual connections** [He16] update the hidden state additively: $x^{(\ell+1)} = x^{(\ell)} + f_\ell(x^{(\ell)})$. By the chain rule, the Jacobian of one layer is $I + J_{f_\ell}$, giving gradients an unimpeded identity highway from the loss back to the earliest layers.
 2. **RMSNorm** [ZS19] rescales each token vector by its root-mean-square norm before each sub-layer:
-   $$\operatorname{RMSNorm}(x) = \frac{x}{\sqrt{\frac{1}{d}\sum_{i=1}^{d} x_i^2 + \varepsilon}} \odot \gamma,$$
+   $$\mathrm{RMSNorm}(x) = \frac{x}{\sqrt{\frac{1}{d}\sum_{i=1}^{d} x_i^2 + \varepsilon}} \odot \gamma,$$
    where $\gamma \in \mathbb{R}^d$ is a learned per-coordinate scale and $\varepsilon > 0$ prevents division by zero. Geometrically, RMSNorm projects activations onto a sphere of radius $\sqrt{d}$ (up to $\gamma$), bounding signal magnitude across depth without the mean-centering of LayerNorm.
 3. **SwiGLU feed-forward block** [Sha20] applies a gated nonlinear transformation independently at each token position:
-   $$\operatorname{SwiGLU}(x) = \big(\operatorname{SiLU}(x W_1) \odot (x W_3)\big) W_2, \qquad \operatorname{SiLU}(u) = \frac{u}{1 + e^{-u}}.$$
+   $$\mathrm{SwiGLU}(x) = \big(\mathrm{SiLU}(x W_1) \odot (x W_3)\big) W_2, \qquad \mathrm{SiLU}(u) = \frac{u}{1 + e^{-u}}.$$
 
 Here the separation between proof and engineering is sharp. The $1/\sqrt{d_k}$ variance law, the causal mask, the identity term in the residual Jacobian and spherical normalization by RMSNorm are exact mathematics. Choosing pre-norm over post-norm, RMSNorm over LayerNorm, and SwiGLU over plain ReLU are **empirical engineering choices** supported by ablation studies rather than theorems.
 
@@ -267,9 +267,9 @@ with $A$ initialized randomly and $B = 0$ so that $W = W_0$ identically at step 
 
 **Affine and group-wise quantization (INT8 and INT4).** Serving a $70$-billion-parameter model in $16$-bit floating point requires $140$ GB of memory. **Symmetric uniform quantization** compresses a real weight block $w \in \mathbb{R}^g$ to $b$-bit signed integers in $\{-Q, \dots, Q\}$ where $Q = 2^{b-1} - 1$ ($Q = 127$ for INT8, $Q = 7$ for INT4):
 
-$$s = \frac{\max_{1 \le i \le g} |w_i|}{Q}, \qquad q_i = \operatorname{clip}\!\big(\operatorname{round}(w_i / s), -Q, Q\big), \qquad \hat{w}_i = s \, q_i.$$
+$$s = \frac{\max_{1 \le i \le g} |w_i|}{Q}, \qquad q_i = \mathrm{clip}\!\big(\mathrm{round}(w_i / s), -Q, Q\big), \qquad \hat{w}_i = s \, q_i.$$
 
-Two classical bounds govern the approximation error $e_i = \hat{w}_i - w_i$. First, because rounding moves any value by at most half a grid step, the **exact worst-case bound** $|e_i| \le s/2$ holds for every weight. Second, under the high-resolution uniform rounding-noise model $e_i \sim \operatorname{Unif}[-s/2, s/2]$, the mean squared quantization error is $\mathbb{E}[e_i^2] = s^2 / 12$. Halving $s$ by adding $1$ bit reduces noise variance by a factor of $4$, increasing the **Signal-to-Quantization-Noise Ratio (SQNR)** by exactly
+Two classical bounds govern the approximation error $e_i = \hat{w}_i - w_i$. First, because rounding moves any value by at most half a grid step, the **exact worst-case bound** $|e_i| \le s/2$ holds for every weight. Second, under the high-resolution uniform rounding-noise model $e_i \sim \mathrm{Unif}[-s/2, s/2]$, the mean squared quantization error is $\mathbb{E}[e_i^2] = s^2 / 12$. Halving $s$ by adding $1$ bit reduces noise variance by a factor of $4$, increasing the **Signal-to-Quantization-Noise Ratio (SQNR)** by exactly
 
 $$10 \log_{10}(4) = 20 \log_{10}(2) \approx 6.02 \text{ dB per bit}.$$
 
@@ -304,7 +304,7 @@ Table: The complete minimal mathematical inventory of a modern Large Language Mo
 - **Emergence of complex behaviors.** Why minimizing next-token cross-entropy yields in-context learning, multi-step arithmetic, translation and program synthesis at large scale is actively studied empirically and mechanistically, not yet deduced as a theorem.
 - **Human preference geometry.** DPO's cancellation of $\log Z(x)$ is exact under Bradley-Terry, but real human preferences can be intransitive, context-dependent and noisy, and offline alignment can degrade when a model moves far outside its training distribution.
 
-**Verification of numerical claims.** Every numerical value quoted in this text is reproduced by a single self-contained script, `code/verify_identities.py`, written in pure Python with zero third-party packages and a fixed random seed. Running `python3 code/verify_identities.py` verifies all seven checks in under two seconds: RoPE exactness ($1.43 \times 10^{-13}$) and isometry ($8.88 \times 10^{-16}$); attention variance scaling ($\operatorname{Var} \approx 1.00$ across $d_k \in \{16, 64, 256\}$) and unscaled softmax collapse; lossless BPE compression ($999$ bytes to $479$ tokens); high-temperature distillation $O(1/T)$ convergence ($1.86 \times 10^{-4}$ at $T = 1000$); DPO variational optimality and exact Bradley-Terry equivalence ($1.11 \times 10^{-16}$); INT4/INT8 quantization error bounds and group-wise outlier recovery ($+4.41$ dB); and the Chinchilla Lagrange balance condition ($8.33 \times 10^{-17}$).
+**Verification of numerical claims.** Every numerical value quoted in this text is reproduced by a single self-contained script, `code/verify_identities.py`, written in pure Python with zero third-party packages and a fixed random seed. Running `python3 code/verify_identities.py` verifies all seven checks in under two seconds: RoPE exactness ($1.43 \times 10^{-13}$) and isometry ($8.88 \times 10^{-16}$); attention variance scaling ($\mathrm{Var} \approx 1.00$ across $d_k \in \{16, 64, 256\}$) and unscaled softmax collapse; lossless BPE compression ($999$ bytes to $479$ tokens); high-temperature distillation $O(1/T)$ convergence ($1.86 \times 10^{-4}$ at $T = 1000$); DPO variational optimality and exact Bradley-Terry equivalence ($1.11 \times 10^{-16}$); INT4/INT8 quantization error bounds and group-wise outlier recovery ($+4.41$ dB); and the Chinchilla Lagrange balance condition ($8.33 \times 10^{-17}$).
 
 # What this text does not do
 
