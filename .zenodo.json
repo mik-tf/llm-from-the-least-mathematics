@@ -1,0 +1,24 @@
+{
+  "upload_type": "publication",
+  "publication_type": "other",
+  "title": "LLM AI from the least mathematics: a standalone text on probability, linear algebra, calculus and what builds a modern language model",
+  "creators": [
+    {
+      "name": "Perreault, Michaël",
+      "orcid": "0009-0003-0017-7658",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "<p>A standalone beginner text asking how little mathematics is needed to build a modern Large Language Model from scratch, from raw UTF-8 bytes to a quantized assistant. It walks step by step through discrete probability and information theory, Byte-Pair Encoding, embeddings and rotary position embeddings (RoPE), scaled dot-product attention and transformer layers, reverse-mode automatic differentiation, AdamW and Chinchilla compute-optimal scaling, Supervised Fine-Tuning and Direct Preference Optimization (DPO), knowledge distillation, Low-Rank Adaptation (LoRA), and group-wise INT4 quantization. It requires undergraduate linear algebra, probability and calculus. Nothing in it is a new result: every theorem, method and scaling law is known and credited to its authors, and every numerical check is reproduced by an accompanying pure-Python standard-library script.</p>",
+  "keywords": [
+    "large language models",
+    "information theory",
+    "transformer",
+    "rotary position embedding",
+    "direct preference optimization",
+    "quantization",
+    "beginner text"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0"
+}

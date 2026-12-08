@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "LLM AI from the least mathematics: a standalone text on probability, linear algebra, calculus and what builds a modern language model"
+type: generic
+authors:
+  - family-names: Perreault
+    given-names: Michaël
+    orcid: "https://orcid.org/0009-0003-0017-7658"
+    affiliation: "Independent researcher"
+version: "1.0.0"
+date-released: "2026-12-07"
+repository-code: "https://github.com/mik-tf/llm-from-the-least-mathematics"
+license: CC-BY-4.0
+keywords:
+  - large language models
+  - information theory
+  - transformer
+  - rotary position embedding
+  - direct preference optimization
+  - quantization
+  - beginner text
